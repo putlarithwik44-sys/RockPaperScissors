@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="rock-paper-scissors.css">
+  </head>
+  <body>
+    <p class="title-game">Rock Paper Scissors</p>
+
+    <button class="moves-button js-rock-button"
+    ><img class="moves-icon" src="images-game/rock-emoji.png"></button>
+
+
+ <button class="moves-button js-paper-button"
+    ><img class="moves-icon" src="images-game/paper-emoji.png"></button>
+
+
+
+    <button class="moves-button js-scissors-button"
+    ><img class="moves-icon" src="images-game/scissors-emoji.png"></button>
+
+
+    <p class="js-resultElement"> </p>
+    <p class="js-updateScore" > </p>    
+    <p class="js-moves"></p>
+
+
+    <button onclick="
+    score.wines=0;
+    score.losses=0;
+    score.ties=0;
+    localStorage.removeItem('score');
+    updateScore();
+    " class="reset-button">Reset score</button>
+
+    <button class="auto-play-button js-auto-play-button" 
+    >Auto Play</button>
+
+
+    <p>The controls on keyboard</p>
+    <p>press 'r' for Rock, press 'p' for Paper, press 's' for Scissors, press 'Shift' to Reset score, press 'a' to Auto play</p>
+    <script src="rock-paper-scissors.js">
+      
+    </script>
+  </body>
+</html>
