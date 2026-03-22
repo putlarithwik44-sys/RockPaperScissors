@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM project</title>
+
+    <style>
+      p{
+        font-family: Arial ;
+      }
+      .sub-button{
+        background-color: black;
+        color: white;
+        padding:8px;
+        padding-left: 12px;
+        padding-right: 12px;
+        border-style:none;
+        border-radius: 20px;
+        cursor:pointer;
+        transition: 0.4s;
+      }
+      .sub-button:hover{
+        background-color: gray;
+        color: black;
+        box-shadow: 0px 0px 10px black;
+      }
+      .calc-button{
+        background-color:green;
+        color:white;
+        padding:10px;
+        border-style:none;
+        cursor: pointer;
+      }
+      .calc-button:hover{
+        background-color: lightgreen;
+        color: darkgreen;
+        box-shadow: 0px 0px 10px lightseagreen;
+      }
+      .js-cost{
+        padding: 8px;
+      }
+    </style>
+
+  </head>
+  <body>
+    <p>Clicke here to subscribe</p>
+    <button onclick="
+    subscribe();
+    " class="sub-button">Subscribe</button>
+
+    <p>Amazon shipping Calculation</p>
+    <p>If the order is under $40, a $10 shipping fee will be applied.</p>
+    <p>If it is more than $40, there is no shipping cost &#183;</p>
+    <input placeholder="cost of order " class="js-cost" onkeydown="
+    onkeydownValues(event);
+    ">
+    <button onclick="
+    calculateShipping();
+    " class="calc-button">Calculate</button>
+    <p class="js-bill"></p>
+
+
+    <script>
+
+      function onkeydownValues(event){
+         if (event.key === 'Enter') {
+      calculateShipping();
+    }
+      }
+
+
+      function calculateShipping(){
+        const inputcost = document.querySelector('.js-cost');
+        let cost = Number(inputcost.value);
+        if(cost <= 40){
+          cost += 10;
+        }
+        document.querySelector('.js-bill').innerHTML=`$${cost}`;
+      }
+
+     function subscribe(){
+       const button_subscribe = document.querySelector('button');
+        if(button_subscribe.innerText === 'Subscribe'){
+          button_subscribe.innerHTML = 'Subscribed';
+        }
+        else{
+          button_subscribe.innerHTML = 'Subscribe';
+        }
+     }
+
+    </script>
+  </body>
+</html>
